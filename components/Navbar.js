@@ -171,13 +171,6 @@ className="transition hover:text-[#007782]"
 Messages
 </Link>
 
-<Link
-href="/encheres"
-className="transition hover:text-[#007782]"
->
-Mes enchères
-</Link>
-
 </div>
 
 </div>

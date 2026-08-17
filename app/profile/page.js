@@ -8,7 +8,6 @@ Star,
 UserRound,
 } from "lucide-react";
 import ListingCard from "@/components/ListingCard";
-
 export default function ProfilePage() {
 return (
 <main className="min-h-screen bg-[#f7f7f4] px-5 py-10">

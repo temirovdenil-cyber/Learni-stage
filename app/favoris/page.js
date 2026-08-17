@@ -3,7 +3,6 @@ import ListingCard from "@/components/ListingCard";
 export default function FavoritesPage() {
 return (
 <main className="min-h-screen bg-[#f4f6f9]">
-
 <section className="bg-[#071a3d] px-6 py-12 text-white">
 <div className="container-market">
 <p className="section-label text-orange-400">
@@ -12,19 +11,13 @@ Mon espace
 <h1 className="mt-3 text-5xl font-black">
 Mes favoris
 </h1>
-
 <p className="mt-4 max-w-xl text-blue-100">
 Retrouvez rapidement toutes les annonces que vous avez enregistrées.
 </p>
-
 </div>
-
 </section>
-
 <section className="container-market py-10">
-
 <div className="mb-8 flex items-center justify-between">
-
 <div>
 <h2 className="text-3xl font-black text-[#071a3d]">
 Annonces sauvegardées
