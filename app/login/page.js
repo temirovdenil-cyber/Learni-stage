@@ -1,160 +1,186 @@
+"use client";
+
 import Link from "next/link";
-import {
-LockKeyhole,
-Mail,
-} from "lucide-react";
+import { useState } from "react";
+import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 
 export default function LoginPage() {
-return (
-<main className="min-h-screen bg-[#f7f7f4] px-5 py-12">
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [message, setMessage] = useState("");
 
-<section className="mx-auto grid max-w-5xl overflow-hidden rounded-xl border border-[#deded8] bg-white lg:grid-cols-2">
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
 
-<div className="hidden bg-[#007782] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
 
-<div>
+      const result = await response.json();
 
-<p className="text-sm font-bold uppercase tracking-[0.14em] text-[#bfe7ea]">
-MarketFlash
-</p>
+      if (response.ok) {
+        if (result.token) {
+          localStorage.setItem("token", result.token);
+        }
 
-<h1 className="mt-5 text-4xl font-black leading-tight">
-Connectez-vous à votre espace.
-</h1>
+        window.location.href = "/";
+      } else {
+        setMessage(result.message || "Email ou mot de passe incorrect.");
+      }
+    } catch (error) {
+      console.error(error);
+      setMessage("Impossible de contacter le serveur.");
+    }
+  };
 
-<p className="mt-5 max-w-md leading-7 text-[#d7f0f2]">
-Retrouvez vos annonces, vos messages, vos favoris et vos enchères.
-</p>
+  return (
+    <main className="min-h-[calc(100vh-80px)] bg-[#f7f7fb] px-5 py-14">
+      <div className="mx-auto max-w-md">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60 sm:p-10">
+          <div className="text-center">
+            <Link
+              href="/"
+              className="text-2xl font-black text-[#24075c]"
+            >
+              Market<span className="text-orange-500">Flash</span>
+            </Link>
 
-</div>
+            <h1 className="mt-8 text-3xl font-black text-slate-950">
+              Bon retour parmi nous
+            </h1>
 
-<p className="text-sm text-[#bfe7ea]">
-Vente, location et enchères entre particuliers.
-</p>
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              Connectez-vous pour accéder à vos annonces, favoris et messages.
+            </p>
+          </div>
 
-</div>
+          {message && (
+            <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+              {message}
+            </div>
+          )}
 
-<div className="p-7 sm:p-10 lg:p-12">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-bold text-slate-700"
+              >
+                Adresse email
+              </label>
 
-<p className="section-label">
-Connexion
-</p>
+              <div className="relative">
+                <Mail
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-<h2 className="section-title">
-Bienvenue
-</h2>
+                <input
+                  id="email"
+                  type="email"
+                  value={email}
+                  required
+                  placeholder="prenom.nom@email.com"
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
+              </div>
+            </div>
 
-<p className="section-description">
-Saisissez vos identifiants pour accéder à votre compte.
-</p>
+            <div>
+              <div className="mb-2 flex items-center justify-between gap-4">
+                <label
+                  htmlFor="password"
+                  className="text-sm font-bold text-slate-700"
+                >
+                  Mot de passe
+                </label>
 
-<form className="mt-8 space-y-6">
+                <Link
+                  href="/password-forgot"
+                  className="text-sm font-bold text-violet-700 transition hover:text-orange-500"
+                >
+                  Mot de passe oublié ?
+                </Link>
+              </div>
 
-<div>
+              <div className="relative">
+                <LockKeyhole
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-<label
-htmlFor="email"
-className="form-label"
->
-Adresse e-mail
-</label>
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  required
+                  placeholder="Votre mot de passe"
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-14 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
 
-<div className="flex overflow-hidden rounded-lg border border-[#deded8] bg-white focus-within:border-[#007782] focus-within:ring-4 focus-within:ring-[#007782]/10">
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-700"
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
+                </button>
+              </div>
+            </div>
 
-<div className="flex w-14 shrink-0 items-center justify-center border-r border-[#deded8] bg-[#f7f7f4] text-gray-500">
+            <div className="flex items-center gap-2">
+              <input
+                id="remember"
+                type="checkbox"
+                className="h-4 w-4 accent-violet-700"
+              />
 
-<Mail size={20} />
+              <label
+                htmlFor="remember"
+                className="text-sm text-slate-600"
+              >
+                Se souvenir de moi
+              </label>
+            </div>
 
-</div>
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-orange-500 px-5 py-4 font-black text-white transition hover:bg-orange-600"
+            >
+              Se connecter
+            </button>
+          </form>
 
-<input
-id="email"
-type="email"
-placeholder="exemple@email.com"
-required
-className="min-w-0 flex-1 bg-white px-4 py-4 text-[#111111] outline-none placeholder:text-gray-400"
-/>
-
-</div>
-
-</div>
-
-<div>
-
-<div className="mb-2 flex items-center justify-between gap-4">
-
-<label
-htmlFor="password"
-className="text-sm font-bold text-[#202124]"
->
-Mot de passe
-</label>
-
-<Link
-href="/password-forgot"
-className="text-sm font-semibold text-[#007782] hover:underline"
->
-Mot de passe oublié ?
-</Link>
-
-</div>
-
-<div className="flex overflow-hidden rounded-lg border border-[#deded8] bg-white focus-within:border-[#007782] focus-within:ring-4 focus-within:ring-[#007782]/10">
-
-<div className="flex w-14 shrink-0 items-center justify-center border-r border-[#deded8] bg-[#f7f7f4] text-gray-500">
-
-<LockKeyhole size={20} />
-
-</div>
-
-<input
-id="password"
-type="password"
-placeholder="Votre mot de passe"
-required
-className="min-w-0 flex-1 bg-white px-4 py-4 text-[#111111] outline-none placeholder:text-gray-400"
-/>
-
-</div>
-
-</div>
-
-<label className="flex items-center gap-3 text-sm text-gray-600">
-
-<input
-type="checkbox"
-className="h-4 w-4 accent-[#007782]"
-/>
-
-Se souvenir de moi
-
-</label>
-
-<button
-type="submit"
-className="btn-primary w-full"
->
-Se connecter
-</button>
-
-</form>
-
-<p className="mt-8 text-center text-gray-600">
-Vous n’avez pas encore de compte ?{" "}
-
-<Link
-href="/register"
-className="font-bold text-[#007782] hover:underline"
->
-Créer un compte
-</Link>
-
-</p>
-
-</div>
-
-</section>
-
-</main>
-);
+          <p className="mt-7 text-center text-sm text-slate-500">
+            Vous n&apos;avez pas encore de compte ?{" "}
+            <Link
+              href="/register"
+              className="font-black text-violet-700 transition hover:text-orange-500"
+            >
+              S&apos;inscrire
+            </Link>
+          </p>
+        </div>
+      </div>
+    </main>
+  );
 }

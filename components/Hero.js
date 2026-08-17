@@ -1,158 +1,133 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-ArrowRight,
-MapPin,
-Search,
+  ArrowRight,
+  MapPin,
+  Search,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function Hero() {
-return (
-<section className="bg-[#f7f7f4] px-5 py-8">
+  return (
+    <section className="px-5 pt-8">
+      <div className="market-container">
+        <div className="relative overflow-hidden rounded-[30px] bg-[#24075c] shadow-2xl">
+          <Image
+            src="/images/hero-marketplace.jpg"
+            alt="MarketFlash"
+            fill
+            priority
+            className="object-cover"
+          />
 
-<div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#24075c] via-[#24075c]/95 to-[#24075c]/55" />
 
-<div className="relative min-h-[430px] overflow-hidden rounded-2xl">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_90%,rgba(255,122,0,0.35),transparent_35%)]" />
 
-<Image
-src="/images/macbook.jpg"
-alt="Objets disponibles sur la marketplace"
-fill
-priority
-sizes="(max-width: 1024px) 100vw, 65vw"
-className="object-cover"
-/>
+          <div className="relative z-10 grid min-h-[470px] items-center gap-12 p-8 sm:p-12 lg:grid-cols-[1fr_430px]">
+            <div className="max-w-2xl text-white">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-black uppercase tracking-[0.15em] text-orange-300 backdrop-blur-md">
+                <ShieldCheck size={16} />
+                Marketplace simple et sécurisée
+              </div>
 
-<div className="absolute inset-0 bg-black/55"></div>
+              <h1 className="mt-7 text-4xl font-black leading-[1.02] sm:text-5xl lg:text-6xl">
+                Achetez, vendez
+                <br />
+                et louez{" "}
+                <span className="text-orange-400">
+                  simplement.
+                </span>
+              </h1>
 
-<div className="relative z-10 flex min-h-[430px] max-w-2xl flex-col justify-center px-8 py-12 text-white sm:px-12">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-violet-100">
+                Découvrez des milliers d&apos;annonces et trouvez les meilleures
+                offres près de chez vous.
+              </p>
 
-<p className="text-sm font-bold uppercase tracking-[0.16em] text-[#8dd4d9]">
-Vente, location et enchères
-</p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link
+                  href="/annonces"
+                  className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-4 font-black text-white transition hover:-translate-y-0.5 hover:bg-orange-600"
+                >
+                  Explorer les annonces
+                  <ArrowRight size={18} />
+                </Link>
 
-<h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-Trouvez des objets près de chez vous.
-</h1>
+                <Link
+                  href="/annonces/create"
+                  className="rounded-xl border border-white/30 bg-white/10 px-6 py-4 font-black text-white backdrop-blur-md transition hover:bg-white hover:text-violet-900"
+                >
+                  Vendre un article
+                </Link>
+              </div>
+            </div>
 
-<p className="mt-5 max-w-xl text-lg leading-8 text-gray-200">
-Achetez, louez ou proposez vos objets aux enchères simplement.
-</p>
+            <div className="rounded-2xl bg-white/95 p-6 shadow-2xl backdrop-blur-md">
+              <p className="text-sm font-bold text-violet-700">
+                Recherche rapide
+              </p>
 
-<div className="mt-8 flex flex-wrap gap-3">
+              <h2 className="mt-1 text-2xl font-black text-slate-950">
+                Que recherchez-vous ?
+              </h2>
 
-<Link
-href="/annonces"
-className="flex items-center gap-2 rounded-lg bg-[#007782] px-6 py-4 font-bold text-white transition hover:bg-[#00636c]"
->
-Voir les annonces
+              <div className="mt-6 space-y-4">
+                <div className="relative">
+                  <Search
+                    size={20}
+                    className="pointer-events-none absolute left-5 top-1/2 z-10 -translate-y-1/2 text-slate-400"
+                  />
 
-<ArrowRight size={19} />
-</Link>
+                  <input
+                    type="search"
+                    placeholder="Objet, marque ou catégorie"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                  />
+                </div>
 
-<Link
-href="/annonces/create"
-style={{
-backgroundColor: "#ffffff",
-color: "#007782",
-border: "1px solid #ffffff",
-}}
-className="rounded-lg px-6 py-4 font-bold transition hover:bg-[#f1f1ec]"
->
-Déposer une annonce
-</Link>
+                <div className="relative">
+                  <MapPin
+                    size={20}
+                    className="pointer-events-none absolute left-5 top-1/2 z-10 -translate-y-1/2 text-slate-400"
+                  />
 
-</div>
+                  <input
+                    type="text"
+                    placeholder="Ville ou code postal"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                  />
+                </div>
 
-</div>
+                <button
+                  type="button"
+                  className="w-full rounded-xl bg-violet-700 px-5 py-4 font-black text-white transition hover:bg-violet-800"
+                >
+                  Rechercher
+                </button>
+              </div>
 
-</div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  PS5
+                </span>
 
-<div className="grid gap-6">
+                <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  iPhone
+                </span>
 
-<div className="rounded-2xl bg-white p-7 shadow-sm">
+                <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  Vélo
+                </span>
 
-<p className="text-sm font-bold uppercase tracking-[0.16em] text-[#007782]">
-Recherche
-</p>
-
-<h2 className="mt-3 text-3xl font-black text-[#111111]">
-Que recherchez-vous ?
-</h2>
-
-<div className="mt-6 space-y-4">
-
-<div className="relative">
-
-<Search
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
-
-<input
-type="search"
-placeholder="Objet, marque ou catégorie"
-className="w-full rounded-lg border border-[#deded8] bg-white py-4 pl-12 pr-4 text-gray-900 outline-none focus:border-[#007782]"
-/>
-
-</div>
-
-<div className="relative">
-
-<MapPin
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
-
-<input
-type="text"
-placeholder="Ville ou code postal"
-className="w-full rounded-lg border border-[#deded8] bg-white py-4 pl-12 pr-4 text-gray-900 outline-none focus:border-[#007782]"
-/>
-
-</div>
-
-<button
-type="button"
-className="w-full rounded-lg bg-[#007782] px-5 py-4 font-bold text-white transition hover:bg-[#00636c]"
->
-Rechercher
-</button>
-
-</div>
-
-</div>
-
-<div className="rounded-2xl border border-[#deded8] bg-[#e5f3f4] p-7">
-
-<p className="text-sm font-bold text-[#007782]">
-Location
-</p>
-
-<h2 className="mt-2 text-2xl font-black text-[#111111]">
-Louez seulement quand vous en avez besoin.
-</h2>
-
-<p className="mt-3 leading-7 text-gray-600">
-Trouvez du matériel et des équipements disponibles pour quelques jours.
-</p>
-
-<Link
-href="/annonces?type=rental"
-className="mt-5 inline-flex items-center gap-2 font-bold text-[#007782] hover:text-[#00636c]"
->
-Voir les locations
-
-<ArrowRight size={18} />
-
-</Link>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-);
+                <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-bold text-violet-700">
+                  MacBook
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

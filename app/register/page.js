@@ -1,232 +1,237 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import {
-LockKeyhole,
-Mail,
-MapPin,
-UserRound,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  UserRound,
 } from "lucide-react";
+
 export default function RegisterPage() {
-return (
-<main className="min-h-screen bg-[#f7f7f4] px-5 py-12">
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
+  const [message, setMessage] = useState("");
 
-<section className="mx-auto max-w-3xl rounded-xl border border-[#deded8] bg-white p-7 sm:p-10">
-<div className="text-center">
-<p className="section-label">
-Inscription
-</p>
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
 
-<h1 className="section-title">
-Créer un compte
-</h1>
+    if (password !== confirmPassword) {
+      setMessage("Les mots de passe ne correspondent pas.");
+      return;
+    }
 
-<p className="section-description mx-auto">
-Inscrivez-vous pour publier des annonces et contacter les autres utilisateurs.
-</p>
-</div>
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/register`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username: name,
+            email,
+            password,
+          }),
+        }
+      );
 
-<form className="mt-9 space-y-6">
+      const result = await response.json();
 
-<div className="grid gap-5 sm:grid-cols-2">
-<div>
+      if (response.ok) {
+        window.location.href = "/login";
+      } else {
+        setMessage(result.message || "Impossible de créer votre compte.");
+      }
+    } catch (error) {
+      console.error(error);
+      setMessage("Impossible de contacter le serveur.");
+    }
+  };
 
-<label
-htmlFor="firstName"
-className="form-label"
->
-Prénom
-</label>
+  return (
+    <main className="min-h-[calc(100vh-80px)] bg-[#f7f7fb] px-5 py-14">
+      <div className="mx-auto max-w-lg">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xl shadow-slate-200/60 sm:p-10">
+          <div className="text-center">
+            <Link
+              href="/"
+              className="text-2xl font-black text-[#24075c]"
+            >
+              Market<span className="text-orange-500">Flash</span>
+            </Link>
 
-<div className="relative">
+            <h1 className="mt-8 text-3xl font-black text-slate-950">
+              Créer votre compte
+            </h1>
 
-<UserRound
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
+            <p className="mt-2 text-sm leading-6 text-slate-500">
+              Rejoignez MarketFlash pour acheter, vendre et louer simplement.
+            </p>
+          </div>
 
-<input
-id="firstName"
-type="text"
-placeholder="Votre prénom"
-required
-className="form-field pl-11"
-/>
+          {message && (
+            <div className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+              {message}
+            </div>
+          )}
 
-</div>
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            <div>
+              <label
+                htmlFor="name"
+                className="mb-2 block text-sm font-bold text-slate-700"
+              >
+                Nom complet
+              </label>
 
-</div>
+              <div className="relative">
+                <UserRound
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-<div>
+                <input
+                  id="name"
+                  type="text"
+                  value={name}
+                  required
+                  placeholder="Votre nom"
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
+              </div>
+            </div>
 
-<label
-htmlFor="lastName"
-className="form-label"
->
-Nom
-</label>
+            <div>
+              <label
+                htmlFor="email"
+                className="mb-2 block text-sm font-bold text-slate-700"
+              >
+                Adresse email
+              </label>
 
-<div className="relative">
-<UserRound
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
+              <div className="relative">
+                <Mail
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-<input
-id="lastName"
-type="text"
-placeholder="Votre nom"
-required
-className="form-field pl-11"
-/>
+                <input
+                  id="email"
+                  type="email"
+                  value={email}
+                  required
+                  placeholder="prenom.nom@email.com"
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
+              </div>
+            </div>
 
-</div>
+            <div>
+              <label
+                htmlFor="password"
+                className="mb-2 block text-sm font-bold text-slate-700"
+              >
+                Mot de passe
+              </label>
 
-</div>
+              <div className="relative">
+                <LockKeyhole
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-</div>
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  required
+                  placeholder="Créez votre mot de passe"
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-14 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
 
-<div>
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-700"
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
+                </button>
+              </div>
+            </div>
 
-<label
-htmlFor="email"
-className="form-label"
->
-Adresse e-mail
-</label>
+            <div>
+              <label
+                htmlFor="confirmPassword"
+                className="mb-2 block text-sm font-bold text-slate-700"
+              >
+                Confirmer le mot de passe
+              </label>
 
-<div className="relative">
+              <div className="relative">
+                <LockKeyhole
+                  size={20}
+                  className="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+                />
 
-<Mail
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
+                <input
+                  id="confirmPassword"
+                  type={showConfirm ? "text" : "password"}
+                  value={confirmPassword}
+                  required
+                  placeholder="Confirmez votre mot de passe"
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-4 pl-14 pr-14 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
+                />
 
-<input
-id="email"
-type="email"
-placeholder="exemple@email.com"
-required
-className="form-field pl-11"
-/>
+                <button
+                  type="button"
+                  onClick={() => setShowConfirm(!showConfirm)}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-violet-700"
+                >
+                  {showConfirm ? (
+                    <EyeOff size={20} />
+                  ) : (
+                    <Eye size={20} />
+                  )}
+                </button>
+              </div>
+            </div>
 
-</div>
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-orange-500 px-5 py-4 font-black text-white transition hover:bg-orange-600"
+            >
+              Créer mon compte
+            </button>
+          </form>
 
-</div>
-
-<div>
-
-<label
-htmlFor="city"
-className="form-label"
->
-Ville
-</label>
-
-<div className="relative">
-
-<MapPin
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
-
-<input
-id="city"
-type="text"
-placeholder="Votre ville"
-required
-className="form-field pl-11"
-/>
-
-</div>
-
-</div>
-
-<div className="grid gap-5 sm:grid-cols-2">
-
-<div>
-<label
-htmlFor="password"
-className="form-label"
->
-Mot de passe
-</label>
-
-<div className="relative">
-
-<LockKeyhole
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
-<input
-id="password"
-type="password"
-placeholder="Votre mot de passe"
-required
-className="form-field pl-11"
-/>
-
-</div>
-
-</div>
-<div>
-
-<label
-htmlFor="confirmPassword"
-className="form-label"
->
-Confirmation
-</label>
-<div className="relative">
-<LockKeyhole
-size={19}
-className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-/>
-<input
-id="confirmPassword"
-type="password"
-placeholder="Confirmez le mot de passe"
-required
-className="form-field pl-11"
-/>
-</div>
-
-</div>
-
-</div>
-
-<label className="flex items-start gap-3 text-sm leading-6 text-gray-600">
-<input
-type="checkbox"
-required
-className="mt-1 h-4 w-4 accent-[#007782]"
-/>
-<span>
-J’accepte les conditions générales d’utilisation et la politique de confidentialité.
-</span>
-
-</label>
-<button
-type="submit"
-className="btn-primary w-full"
->
-Créer mon compte
-</button>
-
-</form>
-
-<p className="mt-8 text-center text-gray-600">
-Vous avez déjà un compte ?{" "}
-
-<Link
-href="/login"
-className="font-bold text-[#007782] hover:underline"
->
-Se connecter
-</Link>
-
-</p>
-
-</section>
-
-</main>
-);
+          <p className="mt-7 text-center text-sm text-slate-500">
+            Vous avez déjà un compte ?{" "}
+            <Link
+              href="/login"
+              className="font-black text-violet-700 transition hover:text-orange-500"
+            >
+              Se connecter
+            </Link>
+          </p>
+        </div>
+      </div>
+    </main>
+  );
 }
