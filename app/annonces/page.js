@@ -187,19 +187,30 @@ Prix décroissant
 
 </div>
 
-{filteredListings.length === 0 ? (
+        <div className="mt-6 flex items-center justify-between">
+          <p className="text-sm text-[#667085]">
+            <span className="font-bold text-[#17212B]">
+              {filteredProducts.length}
+            </span>{" "}
+            produit
+            {filteredProducts.length !== 1 ? "s" : ""}
+          </p>
 
-<div className="rounded-xl border border-[#deded8] bg-white px-6 py-16 text-center">
-
-<h2 className="text-xl font-bold text-[#111111]">
-Aucune annonce trouvée
-</h2>
-
-<p className="mt-2 text-gray-500">
-Modifiez ou réinitialisez vos filtres.
-</p>
-
-</div>
+          {(search || category || condition) && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setCategory("");
+                setCondition("");
+                setSort("recent");
+              }}
+              className="text-sm font-bold text-[#0B6E99] transition hover:text-[#0F2A43]"
+            >
+              Réinitialiser les filtres
+            </button>
+          )}
+        </div>  
 
 ) : (
 
